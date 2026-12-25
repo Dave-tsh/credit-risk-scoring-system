@@ -7,6 +7,5 @@ __pycache__/
 instance/
 .ipynb_checkpoints/
 *.pkl
-!models/modele_final_comparaison.pkl
 Datasets/
 data/
