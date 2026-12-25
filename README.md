@@ -1,6 +1,24 @@
 # credit-risk-scoring-system
 Credit risk scoring app with Random Forest (ROC-AUC ~93%), built with Python and Flask
 
+## Screenshots
+The interface is in French. All clients shown are fictitious.
+
+**Dashboard**
+![Dashboard](screenshots/dashboard.jpg)
+
+**1. Eligibility check**
+![Eligibility check](screenshots/eligibility.jpg)
+
+**2. Credit evaluation form**
+![Evaluation form](screenshots/evaluation.jpg)
+
+**3. Result and recommendation**
+![Result](screenshots/result.jpg)
+
+**Evaluation history**
+![History](screenshots/history.jpg)
+
 ## Data
 This project uses the public "credit_risk_dataset" from Kaggle
 (author: omarc4gk): https://www.kaggle.com/datasets/omarc4gk/credit-risk-dataset
