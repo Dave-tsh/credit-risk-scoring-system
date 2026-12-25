@@ -4,6 +4,9 @@ Credit risk scoring app with Random Forest (ROC-AUC ~93%), built with Python and
 ## Screenshots
 The interface is in French. All clients shown are fictitious.
 
+**Login**
+![Login](screenshots/login.jpg)
+
 **Dashboard**
 ![Dashboard](screenshots/dashboard.jpg)
 
