@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Historique des évaluations{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <h1>Historique des évaluations</h1>
+    <p>{{ "Toutes les évaluations de la banque." if current_user.is_admin else "Vos évaluations de crédit uniquement." }}</p>
+</div>
+<form class="filters card" method="get">
+    <input name="search" type="search" value="{{ search }}" placeholder="Client ou ID">
+    {% if current_user.is_admin %}
+    <select name="agent">
+        <option value="">Tous les agents</option>
+        {% for agent in agents %}
+        <option value="{{ agent.id }}" {% if agent_filter == agent.id %}selected{% endif %}>{{ agent.nom_complet }}</option>
+        {% endfor %}
+    </select>
+    {% endif %}
+    <select name="decision">
+        <option value="">Toutes les décisions</option>
+        {% for valeur in decisions %}
+        <option value="{{ valeur }}" {% if decision_filter == valeur %}selected{% endif %}>{{ valeur }}</option>
+        {% endfor %}
+    </select>
+    <select name="solvabilite">
+        <option value="">Toutes les solvabilités</option>
+        {% for niveau in niveaux %}
+        <option value="{{ niveau }}" {% if solvabilite_filter == niveau %}selected{% endif %}>{{ niveau }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit">Filtrer</button>
+</form>
+<div class="card table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Date</th><th>Agent</th><th>Client</th><th>Credit Score</th>
+                <th>Solvabilité</th><th>Probabilité de défaut</th><th>Décision</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for evaluation in evaluations %}
+            <tr>
+                <td>{{ evaluation.evaluation_id }}</td>
+                <td>{{ evaluation.date }}</td>
+                <td>{{ evaluation.evalue_par }}</td>
+                <td>{{ evaluation.nom_client }}</td>
+                <td><span class="badge risk-{{ evaluation.risk_class }}">{{ evaluation.credit_score }}</span></td>
+                <td>{{ evaluation.solvabilite }}</td>
+                <td>{{ "%.2f"|format(evaluation.risk_probability) }} %</td>
+                <td>{{ evaluation.decision }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('report', evaluation_id=evaluation.id) }}">Détail</a>
+                    <a href="{{ url_for('download_report', evaluation_id=evaluation.id) }}">PDF</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="empty">Aucune évaluation trouvée.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="history-footer">
+    <span>{{ evaluations|length }} résultat(s)</span>
+    {% if current_user.is_admin %}
+    <form action="{{ url_for('reset_history') }}" method="post" onsubmit="return confirm('Effacer tout l’historique ?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-danger" type="submit">Réinitialiser l'historique</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

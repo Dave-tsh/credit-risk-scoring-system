@@ -7,3 +7,5 @@ __pycache__/
 instance/
 .ipynb_checkpoints/
 *.pkl
+Datasets/
+data/

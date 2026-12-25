@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Gestion des agents{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <h1>Gestion des agents</h1>
+    <p>Créez, modifiez ou désactivez les comptes des agents bancaires.</p>
+</div>
+<div class="users-layout">
+    <section class="card form-card">
+        <h2>Ajouter un agent</h2>
+        <form method="post" class="stack-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label>Nom complet<input name="nom_complet" required></label>
+            <label>Nom d'utilisateur<input name="username" required autocomplete="off"></label>
+            <label>Mot de passe initial<input name="password" type="password" minlength="{{ longueur }}" required autocomplete="new-password"></label>
+            <button class="btn btn-primary" type="submit">Créer l'agent</button>
+        </form>
+    </section>
+    <section class="card table-card">
+        <table>
+            <thead><tr><th>Agent</th><th>Identifiant</th><th>Création</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for agent in agents %}
+                <tr>
+                    <td><input form="edit-{{ agent.id }}" name="nom_complet" value="{{ agent.nom_complet }}" required></td>
+                    <td><input form="edit-{{ agent.id }}" name="username" value="{{ agent.username }}" required></td>
+                    <td>{{ agent.date_creation.strftime("%d/%m/%Y") }}</td>
+                    <td><span class="status-pill {{ 'inactive' if not agent.actif }}">{{ "Actif" if agent.actif else "Désactivé" }}</span></td>
+                    <td class="user-actions">
+                        <form id="edit-{{ agent.id }}" action="{{ url_for('edit_user', user_id=agent.id) }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input name="password" type="password" minlength="{{ longueur }}" autocomplete="new-password" placeholder="Nouveau mot de passe">
+                            <button class="btn btn-secondary compact" type="submit">Modifier</button>
+                        </form>
+                        <form action="{{ url_for('toggle_user', user_id=agent.id) }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn {{ 'btn-danger' if agent.actif else 'btn-primary' }} compact" type="submit">{{ "Désactiver" if agent.actif else "Réactiver" }}</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="empty">Aucun agent créé.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

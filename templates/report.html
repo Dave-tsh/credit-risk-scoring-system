@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Détail du rapport{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Rapport d'évaluation</h1>
+    <p>Détail du dossier {{ evaluation.evaluation_id }}.</p>
+</div>
+
+<div class="card detail-card">
+    <h2>Informations du client et du prêt</h2>
+    <div class="detail-grid">
+        <div><span>Nom client</span><strong>{{ evaluation.nom_client }}</strong></div>
+        <div><span>Agent</span><strong>{{ evaluation.evalue_par }}</strong></div>
+        <div><span>Date</span><strong>{{ evaluation.date }}</strong></div>
+        <div><span>Âge</span><strong>{{ evaluation.age_client }} ans</strong></div>
+        <div><span>Revenu annuel</span><strong>{{ evaluation.revenu_annuel }} USD</strong></div>
+        <div><span>Type de logement</span><strong>{{ evaluation.logement_libelle }}</strong></div>
+        <div><span>Objectif du prêt</span><strong>{{ evaluation.objectif_libelle }}</strong></div>
+        <div><span>Montant demandé</span><strong>{{ evaluation.montant_pret }} USD</strong></div>
+        <div><span>Taux d'intérêt</span><strong>{{ evaluation.taux_interet }} %</strong></div>
+        <div><span>Ratio prêt / revenu</span><strong>{{ "%.2f"|format(evaluation.ratio_pret_revenu|float * 100) }} %</strong></div>
+        <div><span>Recevabilité</span><strong>{{ evaluation.recevabilite_libelle }}</strong></div>
+        <div><span>Pièce d'identité</span><strong>{{ evaluation.type_piece_identite or "Non renseignée" }}</strong></div>
+        <div><span>Probabilité de défaut</span><strong>{{ "%.2f"|format(evaluation.risk_probability) }} %</strong></div>
+        <div><span>Credit Score</span><strong>{{ evaluation.credit_score }} / 1000</strong></div>
+        <div><span>Niveau de solvabilité</span><strong>{{ evaluation.solvabilite }}</strong></div>
+        <div><span>Décision</span><strong>{{ evaluation.decision }}</strong></div>
+    </div>
+    <p class="recommendation spaced">{{ evaluation.recommandation }}</p>
+    <p class="interpretation spaced">{{ evaluation.interpretation }}</p>
+    <div class="form-actions">
+        <a class="btn btn-secondary" href="{{ url_for('history') }}">Retour historique</a>
+        <a class="btn btn-primary" href="{{ url_for('download_report', evaluation_id=evaluation.id) }}">Télécharger PDF</a>
+    </div>
+</div>
+{% endblock %}

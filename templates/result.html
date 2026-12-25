@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Résultat de l'évaluation{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Résultat de l'évaluation</h1>
+    <p>Dossier {{ evaluation.evaluation_id }} évalué le {{ evaluation.date }}.</p>
+</div>
+
+<div class="result-grid">
+    <div class="metric-card">
+        <span>Probabilité de défaut</span>
+        <strong>{{ "%.2f"|format(evaluation.risk_probability) }} %</strong>
+    </div>
+    <div class="metric-card">
+        <span>Credit Score</span>
+        <strong>{{ evaluation.credit_score }} / 1000</strong>
+    </div>
+    <div class="metric-card risk-{{ evaluation.risk_class }}">
+        <span>Niveau de solvabilité</span>
+        <strong>{{ evaluation.solvabilite }}</strong>
+    </div>
+    <div class="metric-card">
+        <span>Décision</span>
+        <strong>{{ evaluation.decision }}</strong>
+    </div>
+</div>
+
+<div class="card detail-card">
+    <h2>Recommandation bancaire</h2>
+    <p class="recommendation">{{ evaluation.recommandation }}</p>
+    <div class="detail-grid">
+        <div><span>Client</span><strong>{{ evaluation.nom_client }}</strong></div>
+        <div><span>Montant demandé</span><strong>{{ evaluation.montant_pret }} USD</strong></div>
+        <div><span>Taux d'intérêt</span><strong>{{ evaluation.taux_interet }} %</strong></div>
+        <div><span>Ratio prêt / revenu</span><strong>{{ "%.2f"|format(evaluation.ratio_pret_revenu|float * 100) }} %</strong></div>
+    </div>
+</div>
+
+<div class="card detail-card">
+    <h2>Interprétation du résultat</h2>
+    <p class="interpretation">{{ evaluation.interpretation }}</p>
+    <p class="academic-note">
+        Ce résultat doit être utilisé comme une aide à la décision. La décision finale appartient au service crédit
+        après vérification documentaire, analyse qualitative du client et respect de la politique interne de DIO BANK.
+    </p>
+    <div class="form-actions">
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Nouvelle évaluation</a>
+        <a class="btn btn-primary" href="{{ url_for('download_report', evaluation_id=evaluation.id) }}">Télécharger le rapport PDF</a>
+    </div>
+</div>
+{% endblock %}

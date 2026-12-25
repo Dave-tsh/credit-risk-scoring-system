@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Contrôle de recevabilité{% endblock %}
+
+{% macro oui_non(question, champ) %}
+<fieldset class="choice-field">
+    <legend>{{ question }} *</legend>
+    <div class="choice-options">
+        {% for valeur, libelle in [("oui", "Oui"), ("non", "Non")] %}
+        <label class="choice">
+            <input type="radio" name="{{ champ }}" value="{{ valeur }}" required {% if controle[champ] == valeur %}checked{% endif %}>
+            {{ libelle }}
+        </label>
+        {% endfor %}
+    </div>
+</fieldset>
+{% endmacro %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Contrôle de recevabilité de la demande de crédit</h1>
+</div>
+
+{% if motifs %}
+<div class="alert alert-danger" role="alert">
+    <strong>Demande non recevable : l'évaluation ne peut pas être poursuivie.</strong>
+    <ul>
+        {% for motif in motifs %}<li>{{ motif }}</li>{% endfor %}
+    </ul>
+    Veuillez inviter le client à compléter ou à régulariser son dossier.
+</div>
+{% endif %}
+
+<form class="eligibility-form" action="{{ url_for('index') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <section class="card eligibility-card">
+        {{ oui_non("Le client possède-t-il un compte dans la banque ?", "possede_compte") }}
+        <label>Type de pièce d'identité *
+            <select name="type_piece_identite" required>
+                <option value="">Sélectionnez</option>
+                {% for piece in types_piece %}
+                <option value="{{ piece }}" {% if controle.type_piece_identite == piece %}selected{% endif %}>{{ piece }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {{ oui_non("La pièce est-elle valide ?", "piece_valide") }}
+        {{ oui_non("Le dossier est-il complet ?", "dossier_complet") }}
+    </section>
+
+    <div class="form-footer card footer-right">
+        <div class="form-actions prominent-actions">
+            <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Annuler</a>
+            <button class="btn btn-primary" type="submit">Vérifier et continuer</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Paramètres{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Paramètres</h1>
+    <p>Informations générales et paramètres de démonstration de l'application.</p>
+</div>
+
+<div class="settings-grid">
+    <section class="card detail-card">
+        <h2>Institution</h2>
+        <div class="detail-grid settings-details">
+            <div><span>Banque</span><strong>DIO BANK</strong></div>
+            <div><span>Application</span><strong>Système de Scoring de Crédit</strong></div>
+            <div><span>Devise</span><strong>USD</strong></div>
+            <div><span>Utilisateur</span><strong>David Tshiaba</strong></div>
+        </div>
+    </section>
+
+    <section class="card detail-card">
+        <h2>Modèle Machine Learning</h2>
+        <div class="detail-grid settings-details">
+            <div><span>Fichier modèle</span><strong>models/credit_scoring_model.pkl</strong></div>
+            <div><span>Seuil de décision</span><strong>{{ threshold }}</strong></div>
+            <div><span>État du modèle</span><strong>{{ model_status }}</strong></div>
+            <div><span>Stockage</span><strong>data/evaluations.csv</strong></div>
+        </div>
+        <p class="academic-note">
+            Le modèle n'est pas réentraîné par l'application. Il est uniquement chargé pour produire une probabilité
+            de défaut et une recommandation d'aide à la décision. DAVID
+        </p>
+    </section>
+
+    <section class="card detail-card">
+        <h2>Règles internes</h2>
+        <p class="interpretation">
+            Le ratio prêt / revenu est calculé automatiquement. Le grade interne du prêt est estimé côté serveur pour
+            alimenter le modèle, sans être affiché au commercial bancaire.
+        </p>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <h1>{{ "Tableau de bord global" if current_user.is_admin else "Mon tableau de bord" }}</h1>
+    <p>{{ "Pilotage de l'activité de scoring de la banque." if current_user.is_admin else "Synthèse de votre activité de scoring." }}</p>
+</div>
+<div class="stats-grid">
+    {% if current_user.is_admin %}
+    <div class="metric-card"><span>Agents actifs</span><strong>{{ nombre_agents }}</strong></div>
+    {% endif %}
+    <div class="metric-card"><span>{{ "Total évaluations" if current_user.is_admin else "Mes évaluations" }}</span><strong>{{ total }}</strong></div>
+    <div class="metric-card"><span>Crédits recommandés</span><strong>{{ recommandes }}</strong></div>
+    <div class="metric-card"><span>Crédits risqués</span><strong>{{ risques }}</strong></div>
+    <div class="metric-card"><span>Credit Score moyen</span><strong>{{ score_moyen }}</strong></div>
+    {% if current_user.is_admin %}
+    <div class="metric-card"><span>Probabilité moyenne</span><strong>{{ probabilite_moyenne }} %</strong></div>
+    {% endif %}
+</div>
+{% if not total %}
+<div class="alert alert-info">Aucune statistique disponible : aucune évaluation n'a encore été enregistrée.</div>
+{% endif %}
+<div id="dashboard-data" data-chart="{{ chart_data_json|e }}"></div>
+<div class="charts-grid">
+    <div class="card chart-card"><h2>Répartition des décisions</h2><canvas id="decisionChart"></canvas></div>
+    <div class="card chart-card"><h2>Répartition des solvabilités</h2><canvas id="riskChart"></canvas></div>
+    {% if current_user.is_admin %}
+    <div class="card chart-card"><h2>Évaluations par agent</h2><canvas id="agentChart"></canvas></div>
+    {% endif %}
+</div>
+{% if not current_user.is_admin %}
+<div class="card table-card recent-table">
+    <h2>Mes derniers dossiers</h2>
+    <table>
+        <thead><tr><th>Date</th><th>Client</th><th>Score</th><th>Décision</th><th></th></tr></thead>
+        <tbody>
+        {% for evaluation in dernieres %}
+            <tr>
+                <td>{{ evaluation.date }}</td><td>{{ evaluation.nom_client }}</td>
+                <td>{{ evaluation.credit_score }}</td><td>{{ evaluation.decision }}</td>
+                <td><a href="{{ url_for('report', evaluation_id=evaluation.id) }}">Voir</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5" class="empty">Aucun dossier récent.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

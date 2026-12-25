@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Nouvelle évaluation{% endblock %}
+
+{% macro options(valeurs, choisie) %}
+{% for code, libelle in valeurs.items() %}
+<option value="{{ code }}" {% if choisie == code %}selected{% endif %}>{{ libelle }}</option>
+{% endfor %}
+{% endmacro %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Nouvelle évaluation de crédit</h1>
+    <p>Veuillez renseigner les informations du client pour évaluer sa demande de crédit.</p>
+</div>
+
+{% if model_error %}
+<div class="alert alert-danger">{{ model_error }}</div>
+{% endif %}
+
+<form class="evaluation-form" action="{{ url_for('predict') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="layout-two">
+        <section class="card form-card">
+            <div class="form-section">
+                <h2>1. Informations personnelles</h2>
+                <div class="form-grid">
+                    <label>Nom du client *
+                        <input name="nom_client" type="text" value="{{ saisie.nom_client }}" placeholder="Entrez le nom complet du client" required>
+                    </label>
+                    <label>Âge du client (ans) *
+                        <input name="age_client" type="number" min="18" max="100" value="{{ saisie.age_client }}" placeholder="Entrez l'âge du client" required>
+                    </label>
+                    <label>Revenu annuel (USD) *
+                        <input id="revenu_annuel" name="revenu_annuel" type="number" min="1" step="0.01" value="{{ saisie.revenu_annuel }}" placeholder="Entrez le revenu annuel" required>
+                    </label>
+                    <label>Type de logement *
+                        <select name="type_logement" required>
+                            <option value="">Sélectionnez le type de logement</option>
+                            {{ options(types_logement, saisie.type_logement) }}
+                        </select>
+                    </label>
+                    <label>Ancienneté emploi (années) *
+                        <input name="anciennete_emploi" type="number" min="0" max="60" step="0.1" value="{{ saisie.anciennete_emploi }}" placeholder="Entrez l'ancienneté" required>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="card form-card">
+            <div class="form-section">
+                <h2>2. Informations sur le prêt</h2>
+                <div class="form-grid">
+                    <label>Objectif du prêt *
+                        <select name="objectif_pret" required>
+                            <option value="">Sélectionnez l'objectif du prêt</option>
+                            {{ options(objectifs_pret, saisie.objectif_pret) }}
+                        </select>
+                    </label>
+                    <label>Taux d'intérêt (%) *
+                        <input name="taux_interet" type="number" min="0" max="100" step="0.01" value="{{ saisie.taux_interet }}" placeholder="Entrez le taux d'intérêt" required>
+                    </label>
+                    <label>Montant du prêt demandé (USD) *
+                        <input id="montant_pret" name="montant_pret" type="number" min="1" step="0.01" value="{{ saisie.montant_pret }}" placeholder="Entrez le montant demandé" required>
+                    </label>
+                    <label>Défaut de paiement enregistré ? *
+                        <select name="defaut_historique" required>
+                            <option value="">Sélectionnez</option>
+                            {{ options(defauts_historique, saisie.defaut_historique) }}
+                        </select>
+                    </label>
+                    <label>Ancienneté historique crédit (années) *
+                        <input name="anciennete_historique_credit" type="number" min="0" max="80" step="0.1" value="{{ saisie.anciennete_historique_credit }}" placeholder="Entrez l'ancienneté crédit" required>
+                    </label>
+                    <div class="ratio-box">
+                        <span>Ratio prêt / revenu</span>
+                        <strong id="ratio_display">0,00 %</strong>
+                        <small>Calculé automatiquement à partir du montant demandé et du revenu annuel.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="form-footer card">
+        <div class="form-note">Les champs marqués d'un * sont obligatoires. La devise utilisée dans l'application est le dollar américain (USD).</div>
+        <div class="form-actions prominent-actions">
+            <button class="btn btn-secondary" type="reset">Réinitialiser</button>
+            <button class="btn btn-primary" type="submit">Évaluer le crédit</button>
+        </div>
+    </div>
+</form>
+{% endblock %}
