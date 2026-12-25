@@ -62,6 +62,11 @@ modele_scoring = None
 model_error = None
 try:
     modele_scoring = scoring.ModeleScoring(MODEL_PATH)
+except FileNotFoundError:
+    model_error = (
+        "Le modèle n'est pas encore entraîné : exécutez d'abord le notebook entrainement.ipynb, "
+        "puis relancez l'application."
+    )
 except Exception as exc:
     model_error = f"Impossible de charger le modèle ML : {exc}"
 
