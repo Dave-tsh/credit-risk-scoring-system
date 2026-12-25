@@ -32,3 +32,7 @@ For anything other than a local demo, set the `SECRET_KEY` and
 ```
 python -m unittest discover tests
 ```
+
+## License
+Released under the MIT License (see `LICENSE`). The Kaggle dataset is not covered
+and keeps its own license.
