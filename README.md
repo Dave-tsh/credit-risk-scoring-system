@@ -1,6 +1,32 @@
 # credit-risk-scoring-system
 Credit risk scoring app with Random Forest (ROC-AUC ~93%), built with Python and Flask
 
+## Overview
+A credit scoring web app for bank agents: it estimates a client's
+probability of default, converts it into a credit score (0-1000),
+recommends a decision, and generates a PDF report. Built with
+Python, Flask and scikit-learn.
+
+## Model
+Four models were compared on the same train/test split:
+Logistic Regression, Decision Tree, Random Forest and XGBoost.
+The Random Forest was selected.
+
+| Metric | Random Forest |
+|---|---|
+| Accuracy | 92.67 % |
+| Precision | 91.04 % |
+| Recall | 73.77 % (decision threshold 40 %) |
+| F1-score | 81.50 % |
+| ROC-AUC | ~93.1 % |
+
+## Limitations
+- Trained on a public Kaggle dataset, not on real bank data.
+- Recall (73.77 %) means about a quarter of defaulters are missed
+  at this threshold; a lower threshold would trade precision
+  for recall.
+- Decision support only: final decisions require human review.
+
 ## Screenshots
 The interface is in French. All clients shown are fictitious.
 
